@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+apps/api/data/store.json
+apps/api/uploads/
+coverage/
+*.log
+.env
+.env.*
+!.env.example

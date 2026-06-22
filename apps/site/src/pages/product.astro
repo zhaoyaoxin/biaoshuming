@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:5174";
+---
+<BaseLayout title="招标文件分析、材料清单与标书生成｜产品能力｜标书澄明" description="了解标书澄明如何解析 PDF/DOCX 招标文件、识别技术标与商务标、归集企业投标材料、核验政策资料并排队生成标书初稿。" path="/product/">
+  <main class="inner-page">
+    <section class="inner-hero container"><div class="section-label"><span>PRODUCT</span> BID WORKSPACE</div><h1>一条完整的标书<br /><em>内容工程工作流。</em></h1><p>围绕项目事实组织分析、资料、生成和复核，而不是把整份文件一次性扔给模型。</p><a class="button dark" href={appUrl}>打开项目工作台 <span>↗</span></a></section>
+    <section class="feature-detail container section">
+      <article data-reveal><span>01 / INGEST</span><div><h2>招标文件解析</h2><p>支持 PDF、DOCX 与文本输入。解析结果保留页码、章节路径、表格位置与原文证据，方便人工快速回查。</p><ul><li>识别末尾投标文件格式模板</li><li>提取截止时间、提交方式、密封与签章要求</li><li>标记星号条款、无效投标与不可偏离项</li></ul></div></article>
+      <article data-reveal><span>02 / ANALYZE</span><div><h2>技术标与商务标拆分</h2><p>将评分办法、响应格式和资格要求映射到可执行目录，避免技术内容、报价内容与证明材料混装。</p><ul><li>技术响应偏离表与方案章节</li><li>投标函、报价、商务响应与授权文件</li><li>资格、业绩、人员、财务与信用材料</li></ul></div></article>
+      <article data-reveal><span>03 / MATERIAL</span><div><h2>两类材料统一归集</h2><p>系统自动形成文件要求清单，用户也可主动补充企业简介、优势方案、证照和查询截图；每项材料都保留来源与状态。</p></div></article>
+      <article data-reveal><span>04 / QUEUE</span><div><h2>单任务队列</h2><p>同一账号同时只运行一个模型任务，后续任务按创建时间排队。这样可以控制上下文、额度消耗和失败重试范围。</p></div></article>
+    </section>
+    <section class="product-note" id="review"><div class="container"><div class="section-label light"><span>HUMAN REVIEW</span> REQUIRED</div><h2>系统负责组织与起草，<br />责任人负责确认与提交。</h2><p>报价、资格真实性、法律承诺、签字盖章、装订密封及招标文件中的废标项，必须在提交前由相应负责人复核。</p></div></section>
+    <section class="product-security container section" id="security"><div><h2>生产环境安全边界</h2><p>模型任务只调用已配置的真实服务；缺少配置或调用失败时立即阻断。部署时还应采用对象存储短期签名、租户隔离、字段级加密、操作审计和数据保留期。</p></div><a class="text-link" href="/guides/tender-response-checklist/">查看提交前检查清单 →</a></section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+interface Props { title: string; description: string; path?: string; image?: string; schema?: Record<string, unknown> | Record<string, unknown>[] }
+const { title, description, path = "/", image = "/images/bid-document-intelligence.png", schema } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const defaultSchema = {
+  "@context": "https://schema.org", "@type": "SoftwareApplication", name: "标书澄明",
+  applicationCategory: "BusinessApplication", operatingSystem: "Web", description,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" }
+};
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="AI标书,标书制作,招标文件分析,技术标,商务标,投标文件" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="renderer" content="webkit" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2319473d%22/><text x=%2250%22 y=%2267%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22>澄</text></svg>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="标书澄明" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema ?? defaultSchema)} />
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+    <script>
+      document.documentElement.classList.add("js");
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("revealed"); observer.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

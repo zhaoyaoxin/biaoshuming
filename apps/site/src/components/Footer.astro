@@ -1,0 +1,15 @@
+---
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:5174";
+---
+<footer class="site-footer">
+  <div class="footer-main container">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="brand-mark">澄</span><span>标书澄明<small>BID INTELLIGENCE</small></span></a>
+      <p>让招标文件的每一项要求，都有清晰、可追溯的响应。</p>
+    </div>
+    <div><strong>产品</strong><a href="/product/">文件分析</a><a href="/#workflow">材料归集</a><a href={appUrl}>项目工作台</a></div>
+    <div><strong>指南</strong><a href="/guides/technical-commercial-bid/">技术标与商务标</a><a href="/guides/tender-response-checklist/">投标检查清单</a></div>
+    <div><strong>合规说明</strong><a href="/product/#security">数据安全</a><a href="/product/#review">人工复核机制</a></div>
+  </div>
+  <div class="footer-bottom container"><span>© 2026 标书澄明</span><span>AI 辅助不替代投标、法律、财务与技术负责人审核</span></div>
+</footer>

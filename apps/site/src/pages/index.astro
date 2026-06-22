@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:5174";
+const schema = [
+  { "@context":"https://schema.org", "@type":"Organization", name:"标书澄明", url:"https://www.biaoshuchengming.cn/" },
+  { "@context":"https://schema.org", "@type":"SoftwareApplication", name:"标书澄明 AI 标书制作平台", applicationCategory:"BusinessApplication", operatingSystem:"Web", description:"分析招标文件、拆分技术标和商务标、归集投标材料并生成可复核的标书初稿。", offers:{"@type":"Offer",price:"0",priceCurrency:"CNY"} }
+];
+---
+<BaseLayout title="AI标书制作与招标文件分析平台｜标书澄明" description="标书澄明帮助企业分析招标文件、识别投标格式、拆分技术标与商务标、汇总材料缺口、研究政策资料并生成可人工复核的标书初稿。" schema={schema}>
+  <main>
+    <section class="hero">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="signal"><i></i><span>AI BID WORKFLOW · 01</span><b>结构先于生成</b></div>
+          <h1>看懂每一项要求，<br /><em>再写好整份标书。</em></h1>
+          <p>从招标文件解析到技术标、商务标与企业材料归集，把复杂投标工作变成一条清晰、可追溯、可复核的内容生产线。</p>
+          <div class="hero-actions"><a class="button bright" href={appUrl}>免费分析招标文件 <span>↗</span></a><a class="text-link" href="#workflow">查看工作方式 <span>↓</span></a></div>
+          <div class="proof-row"><span><b>PDF / DOCX</b> 文件解析</span><span><b>01</b> 单任务有序执行</span><span><b>100%</b> 人工复核出口</span></div>
+        </div>
+        <div class="hero-visual" aria-label="招标文件被拆解为技术标、商务标、材料与合规检查的示意图">
+          <img src="/images/bid-document-intelligence.png" alt="AI 招标文件结构化分析与标书生成流程示意" width="1536" height="1024" fetchpriority="high" />
+          <div class="visual-chip chip-a"><small>FORMAT</small><strong>响应格式已定位</strong><i>92%</i></div>
+          <div class="visual-chip chip-b"><small>QUEUE</small><strong>任务 01 正在分析</strong><span class="bars"><i></i><i></i><i></i><i></i></span></div>
+          <div class="visual-index">DOCUMENT<br />INTELLIGENCE</div>
+        </div>
+      </div>
+      <div class="hero-marquee"><div>格式识别 <i>◆</i> 技术标拆分 <i>◆</i> 商务标拆分 <i>◆</i> 材料缺口 <i>◆</i> 政策研究 <i>◆</i> 生成队列 <i>◆</i> 格式识别 <i>◆</i> 技术标拆分 <i>◆</i> 商务标拆分</div></div>
+    </section>
+
+    <section class="problem-section section container" data-reveal>
+      <div class="section-label"><span>01</span> THE PROBLEM</div>
+      <div class="problem-grid"><h2>标书真正难的，<br />从来不只是“写”。</h2><div><p class="lead">要求散落在上百页文件中；响应格式藏在末尾；商务、技术和资格材料互相引用。直接让模型生成，只会更快地产生一份看似完整、实则不可控的文档。</p><div class="problem-stats"><span><strong>末尾</strong><small>格式模板常见位置</small></span><span><strong>两类</strong><small>分析要求 + 主动材料</small></span><span><strong>逐条</strong><small>证据与响应映射</small></span></div></div></div>
+    </section>
+
+    <section class="workflow section" id="workflow">
+      <div class="container">
+        <div class="section-label light"><span>02</span> THE WORKFLOW</div>
+        <div class="section-title light" data-reveal><h2>先拆解，后研究，<br />最后才生成。</h2><p>每一步都有输入、输出和人工确认点。AI 负责提速，不替你做未经核验的承诺。</p></div>
+        <div class="workflow-map" data-reveal>
+          <article class="flow-card active"><span class="flow-no">01</span><div class="flow-icon file-icon"><i></i><i></i><i></i></div><h3>导入与解析</h3><p>读取招标文件与补充要求，保留页码、章节和原文证据。</p><b>PDF · DOCX · TEXT</b></article>
+          <article class="flow-card"><span class="flow-no">02</span><div class="flow-icon split-icon"><i></i><i></i><i></i><i></i></div><h3>结构拆解</h3><p>定位响应格式，区分技术标、商务标、资格项与废标风险。</p><b>SCHEMA · REQUIREMENT</b></article>
+          <article class="flow-card"><span class="flow-no">03</span><div class="flow-icon material-icon"><i></i><i></i><i></i></div><h3>材料归集</h3><p>合并文件分析清单与企业主动材料，标记缺失、过期和待确认项。</p><b>MATERIAL · EVIDENCE</b></article>
+          <article class="flow-card"><span class="flow-no">04</span><div class="flow-icon generate-icon"><i></i><i></i></div><h3>研究与生成</h3><p>核验政策与行业资料，按单任务队列组织可复核标书初稿。</p><b>RESEARCH · DRAFT</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bento-section section container" data-reveal>
+      <div class="section-label"><span>03</span> BUILT FOR BIDDING</div>
+      <div class="section-title"><h2>不是通用写作工具，<br />而是投标工作台。</h2><p>围绕招标文件、企业事实与响应证据建立项目上下文。</p></div>
+      <div class="bento">
+        <article class="bento-main"><div><span class="mini-label">BID SCHEMA</span><h3>技术标和商务标，<br />各自进入正确的位置。</h3><p>目录、格式、评分点与材料要求结构化后，才进入撰写阶段。</p></div><div class="document-stack"><span>商务标</span><span>技术标</span><span>资格文件</span><i>响应矩阵</i></div></article>
+        <article class="bento-queue"><span class="mini-label">SERIAL QUEUE</span><h3>只跑一个任务，<br />但不打断你的节奏。</h3><div class="queue-demo"><span class="running"><i></i><b>01 文件分析</b><em>运行中</em></span><span><i></i><b>02 政策研究</b><em>排队</em></span><span><i></i><b>03 初稿生成</b><em>排队</em></span></div></article>
+        <article class="bento-material"><span class="mini-label">MATERIAL SOURCES</span><h3>两种来源，一张清单。</h3><div class="source-columns"><span><b>招标分析</b><i>营业执照</i><i>业绩证明</i><i>信用截图</i></span><span><b>企业主动</b><i>公司简介</i><i>优势方案</i><i>人员履历</i></span></div></article>
+      </div>
+    </section>
+
+    <section class="safety-section section" id="security">
+      <div class="container safety-grid" data-reveal><div><div class="section-label light"><span>04</span> REVIEW BY DESIGN</div><h2>有依据地生成，<br />有边界地使用。</h2></div><div class="safety-list"><article><span>01</span><div><h3>来源可追溯</h3><p>政策、标准和招标要求保留出处，不允许模型把猜测包装成事实。</p></div></article><article><span>02</span><div><h3>缺口显式呈现</h3><p>企业未提供的信息保持待补充，不自动虚构资质、业绩、人员或承诺。</p></div></article><article><span>03</span><div><h3>提交前人工复核</h3><p>废标项、报价、签章、密封及法律承诺必须由责任人最终确认。</p></div></article></div></div>
+    </section>
+
+    <section class="pricing section container" id="pricing" data-reveal>
+      <div class="section-label"><span>05</span> SIMPLE CREDITS</div>
+      <div class="pricing-grid"><div><h2>按任务使用，<br />额度清晰可见。</h2><p>当前项目支付为 mock，便于先验证完整业务流程。正式环境可接微信支付、支付宝或企业对公充值。</p></div><div class="price-card"><span>项目包</span><strong><small>¥</small>299</strong><p>2,000 额度 · 适合单个中型投标项目</p><ul><li>招标文件分析</li><li>政策与资料研究</li><li>标书初稿任务</li></ul><a class="button dark" href={appUrl}>进入工作台购买 <span>↗</span></a></div></div>
+    </section>
+
+    <section class="final-cta"><div class="container" data-reveal><span class="mini-label">START WITH STRUCTURE</span><h2>下一份标书，<br />从看懂招标文件开始。</h2><a class="button bright" href={appUrl}>创建第一个投标项目 <span>↗</span></a></div></section>
+  </main>
+</BaseLayout>
